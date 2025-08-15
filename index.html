@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marci Metzger Homes — Pahrump Realtor</title>
+  <meta name="description" content="Elegant, modern real estate homepage template with smooth scrolling, subtle animations, and mobile-first design." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', 'Avenir', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#151618',
+            ink: '#0F1115',
+            gold: '#C7A96B',
+            fog: '#F7F7F7',
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(0,0,0,0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top" class="bg-white text-ink font-sans antialiased">
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 transition">
+    <nav class="container-tight flex items-center justify-between p-4">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="font-display text-xl md:text-2xl tracking-wide">MARCI METZGER <span class="text-gold">Homes</span></span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm">
+        <li><a href="#about" class="hover:text-gold">About</a></li>
+        <li><a href="#sold" class="hover:text-gold">Get It Sold</a></li>
+        <li><a href="#search" class="hover:text-gold">Search</a></li>
+        <li><a href="#gallery" class="hover:text-gold">Gallery</a></li>
+        <li><a href="#services" class="hover:text-gold">Services</a></li>
+        <li><a href="#contact" class="hover:text-gold">Contact</a></li>
+        <li>
+          <a href="tel:206-919-6886" class="ml-2 btn-primary !py-2 !px-4 flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+          </a>
+        </li>
+      </ul>
+      <button id="menuBtn" class="md:hidden rounded-full p-2 border border-black/10">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur border-t">
+      <div class="container-tight py-4">
+        <ul class="grid gap-4 text-base">
+          <li><a href="#about" class="block py-2">About</a></li>
+          <li><a href="#sold" class="block py-2">Get It Sold</a></li>
+          <li><a href="#search" class="block py-2">Search</a></li>
+          <li><a href="#gallery" class="block py-2">Gallery</a></li>
+          <li><a href="#services" class="block py-2">Services</a></li>
+          <li><a href="#contact" class="block py-2">Contact</a></li>
+          <li><a href="tel:206-919-6886" class="btn-primary mt-2 flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> Call Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <div class="h-20"></div>
+  <!-- Hero Section -->
+  <section class="relative min-h-[78vh] grid place-items-center">
+    <img src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/mtn%20falls%20pond.jpg" alt="Pahrump landscape & homes" class="absolute inset-0 w-full h-full object-cover" loading="lazy"/>
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="container-tight relative text-center text-white">
+      <div class="mx-auto max-w-3xl reveal">
+        <div class="mb-3">
+          <span class="chip">MARCI METZGER - THE RIDGE REALTY GROUP</span>
+        </div>
+        <h1 class="font-display text-4xl md:text-6xl leading-tight">Find Your Dream Home in <span class="text-gold">Pahrump Realtor</span></h1>
+        <p class="mt-4 text-white/85">Luxury service with local expertise in buying, selling, and everything in between.</p>
+        <div class="mt-8 flex items-center justify-center gap-6">           
+          <a href="#search" class="btn-primary flex items-center gap-2">
+            <i data-lucide="phone" class="w-5 h-5"></i> 
+            Speak with Marci
+          </a>         
+          <a href="#search" class="btn-primary-outline flex items-center gap-2">
+            <i data-lucide="search" class="w-5 h-5"></i> 
+            Search Listings
+          </a>   
+        </div>
+      </div>
+    </div>
+    <svg class="absolute -bottom-[1px] w-full" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,32 C220,94 420,-10 720,22 C1020,54 1220,12 1440,30 L1440,70 L0,70 Z" fill="#fff"/></svg>
+  </section>
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container-tight grid md:grid-cols-3 gap-10 items-center p-12">
+      <div class="md:col-span-1 reveal">
+        <div class="relative aspect-[1/1] rounded-2xl overflow-hidden shadow-soft">
+          <img src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/photo-5db79f9.jpg/:/cr=t:14.65%25,l:0%25,w:100%25,h:66.64%25/rs=w:365,h:365,cg:true" alt="Marci Metzger headshot" class="w-full h-full object-cover" loading="lazy"/>
+        </div>
+      </div>
+      <div class="md:col-span-2 reveal">
+        <h2 class="font-display text-3xl md:text-4xl mb-4">Marci Metzger</h2>
+        <p class="text-[15px] leading-7 text-black/80">
+          REALTOR for nearly 3 decades, Marci Metzger has built a reputation for trust, hard work, and results. In 2021, we served nearly 90 clients and closed $28.5 million in sales. We delivers maximum exposure for sellers and expert guidance for buyers, backed by deep market knowledge and a trusted network always striving to make us “best” even better.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="tel:206-919-6886" class="btn-primary flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4"></i>206-919-6886</a>
+          <a href="mailto:marci@example.com" class="inline-flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4"></i> Email Me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Get It Sold Section -->
+  <section id="sold" class="section">
+    <div class="container-tight p-12">
+      <h2 class="font-display text-3xl md:text-4xl text-center mb-12 reveal">Get It <span class="text-gold">Sold</span></h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card group reveal">
+          <div class="relative overflow-hidden">
+            <img src="https://img1.wsimg.com/isteam/stock/3395/:/cr=t:11.02%25,l:0%25,w:100%25,h:77.95%25/rs=w:600,h:300,cg:true" alt="Kitchen staging" class="h-48 w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"/>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-lg mb-2">Top Residential Sales Last 5 Years</h3>
+            <p class="text-sm text-black/70">We helped nearly 90 clients in 2021, and closed 28.5 million in sales! Our team works hard everyday to grow and learn, so that we may continue to excel in our market. Our clients deserve our best, & we want to make sure our best is better every year.</p>
+          </div>
+        </article>
+        <article class="card group reveal">
+          <div class="relative overflow-hidden">
+            <img src="https://img1.wsimg.com/isteam/stock/107927/:/rs=w:600,h:300,cg:true,m/cr=w:600,h:300" alt="Backyard at sunset" class="h-48 w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"/>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-lg mb-2">Don't Just List It…</h3>
+            <p class="text-sm text-black/70">Get it SOLD! We exhaust every avenue to ensure our listings are at the fingertips of every possible buyer, getting you top dollar for your home.</p>
+          </div>
+        </article>
+        <article class="card group reveal">
+          <div class="relative overflow-hidden">
+            <img src="https://img1.wsimg.com/isteam/stock/771/:/cr=t:5.36%25,l:1.76%25,w:96.47%25,h:89.29%25/rs=w:600,h:300,cg:true,m" alt="Keys and tag" class="h-48 w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"/>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-lg mb-2">Guide to Buyers</h3>
+            <p class="text-sm text-black/70">Nobody knows the market like we do. Enjoy having a pro at your service. Market analysis, upgrades lists, contractors on speed dial, & more!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Search Listing sction -->
+  <section id="search" class="section">
+    <div class="container-tight bg-charcoal p-12">
+      <div class="card  reveal">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <h2 class="font-display text-2xl md:text-3xl text-white">Find Your Dream Home</h2>
+            <p class="text-white/60 mt-1 text-sm">Search by location, price, and property type, etc.</p>
+          </div>
+        <form class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full md:w-auto">
+          <div>
+            <label class="text-xs text-white/60">Location</label>
+            <input type="text" placeholder="e.g., Ph" class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60">
+          </div>
+          <div>
+            <label class="text-xs text-white/60">Type</label>
+            <select class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60">
+              <option>Residential</option><option>Condo</option><option>Land</option><option>Commercial</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-white/60">Min Price</label>
+            <input type="number" placeholder="100,000" class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60">
+          </div>
+          <div>
+            <label class="text-xs text-white/60">Max Price</label>
+            <input type="number" placeholder="800,000" class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60">
+          </div>
+          <div>
+            <label class="text-xs text-white/60">Bedrooms</label>
+            <select class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60">
+              <option>Any</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-white/60">Baths</label>
+            <select class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60">
+              <option>Any</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-white/60">Sort By</label>
+            <select class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60">
+              <option>Newest</option>
+              <option>Oldest</option>
+              <option>Least Expensive to Most</option>
+              <option>Most Expensive to Least</option>
+              <option>Bedrooms (Low to High)</option>
+              <option>Bedrooms (High to Low)</option>
+              <option>Bathrooms (Low to High)</option>
+              <option>Bathrooms (High to Low)</option>
+            </select>
+          </div>
+          <button type="button" class="col-span-full btn-primary justify-center mt-1 flex items-center gap-2">
+            <i data-lucide="search" class="w-4 h-4"></i> Search Listings
+          </button>
+        </form>
+        </div>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <article class="card group reveal">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=2069&auto=format&fit=crop" class="h-56 w-full object-cover transition duration-700 group-hover:scale-105" alt="Listing 1" loading="lazy"/>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-white">Elegant Desert Retreat</h3>
+            <p class="text-sm text-white/60 mt-1">3 Bed • 2 Bath • 1,950 sqft</p>
+            <div class="mt-3 font-semibold text-white">₱495,000</div>
+          </div>
+        </article>
+        <article class="card group reveal">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2069&auto=format&fit=crop" class="h-56 w-full object-cover transition duration-700 group-hover:scale-105" alt="Listing 2" loading="lazy"/>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-white">Contemporary Oasis</h3>
+            <p class="text-sm text-white/60 mt-1">4 Bed • 3 Bath • 2,400 sqft</p>
+            <div class="mt-3 font-semibold text-white">₱649,900</div>
+          </div>
+        </article>
+        <article class="card group reveal">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=2070&auto=format&fit=crop" class="h-56 w-full object-cover transition duration-700 group-hover:scale-105" alt="Listing 3" loading="lazy"/>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-white">Warm & Inviting Ranch</h3>
+            <p class="text-sm text-white/60 mt-1">2 Bed • 2 Bath • 1,520 sqft</p>
+            <div class="mt-3 font-semibold text-white">₱389,000</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Logos Sponsor -->
+  <section class="section">
+    <div class="container-tight py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center reveal">
+        <img class="h-16" src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/BIG%20CIRCLE%202.png/:/rs=w:100,h:100,cg:true,m/cr=w:100,h:100" alt="REALTOR" />
+        <img class="h-16" src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/Equal%20Housing%20Logo.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:100,h:100,cg:true" alt="MLS" />
+        <img class="h-16" src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/Realtor%20Pin.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:112,h:100,cg:true" alt="Zillow" />
+        <img class="h-16" src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/Chamber.jpg/:/rs=w:100,h:100,cg:true,m/cr=w:100,h:100" alt="Redfin" />
+      </div>
+    </div>
+  </section>
+  <!-- Gallery section -->
+  <section id="gallery" class="section bg-fog">
+    <div class="container-tight">
+      <h2 class="font-display text-3xl md:text-4xl text-center mb-12 reveal">Photo <span class="text-gold">Gallery</span></h2>
+      <div class="card overflow-hidden reveal hover:opacity-80 transition-opacity">
+        <img src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/5570%20Ailanto-14.jpg-SMALL.JPG/:/cr=t:0%25,l:0.05%25,w:99.9%25,h:99.9%25/rs=w:984,h:655"  data-full="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/5570%20Ailanto-14.jpg-SMALL.JPG/:/cr=t:0%25,l:0.05%25,w:99.9%25,h:99.9%25/rs=w:1200,h:800" alt="Neighborhood aerial" class="w-full h-[340px] md:h-[520px] object-cover gallery-img cursor-pointer" loading="lazy"/>
+      </div>
+      <div class="grid grid-cols-3 md:grid-cols-6 gap-3 mt-4">
+        <img class="h-24 w-full object-cover rounded-xl cursor-pointer gallery-img reveal hover:opacity-80 transition-opacity"
+            src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4460%20Roseworthy-52.jpg-SMALL.JPG/:/rs=w:984,h:655" 
+            data-full="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4460%20Roseworthy-52.jpg-SMALL.JPG/:/rs=w:1200,h:800"
+            alt="Gallery1" />
+        <img class="h-24 w-full object-cover rounded-xl cursor-pointer gallery-img reveal hover:opacity-80 transition-opacity"
+            src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/5570%20Ailanto-45.jpg-SMALL.JPG/:/rs=w:984,h:655" 
+            data-full="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/5570%20Ailanto-45.jpg-SMALL.JPG/:/rs=w:1200,h:800"
+            alt="Gallery2" />
+        <img class="h-24 w-full object-cover rounded-xl cursor-pointer gallery-img reveal hover:opacity-80 transition-opacity"
+            src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/5570%20Ailanto-50.jpg-SMALL.JPG/:/rs=w:984,h:655" 
+            data-full="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/5570%20Ailanto-50.jpg-SMALL.JPG/:/rs=w:1200,h:800"
+            alt="Gallery3" />
+        <img class="h-24 w-full object-cover rounded-xl cursor-pointer gallery-img reveal hover:opacity-80 transition-opacity"
+            src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4787%20E%20Beacon%20Ridge-54.jpg-SMALL.JPG/:/rs=w:984,h:655" 
+            data-full="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4787%20E%20Beacon%20Ridge-54.jpg-SMALL.JPG/:/rs=w:1200,h:800"
+            alt="Gallery4" />
+        <img class="h-24 w-full object-cover rounded-xl cursor-pointer gallery-img reveal hover:opacity-80 transition-opacity"
+            src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4787%20E%20Beacon%20Ridge-53.jpg-SMALL.JPG/:/rs=w:984,h:656" 
+            data-full="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4787%20E%20Beacon%20Ridge-53.jpg-SMALL.JPG/:/rs=w:1200,h:800"
+            alt="Gallery5" />
+        <img class="h-24 w-full object-cover rounded-xl cursor-pointer gallery-img reveal hover:opacity-80 transition-opacity"
+            src="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4787%20E%20Beacon%20Ridge-41.jpg-SMALL.JPG/:/rs=w:984,h:656" 
+            data-full="https://img1.wsimg.com/isteam/ip/067a4d42-19e8-46d9-9bed-578bf62dd44e/4787%20E%20Beacon%20Ridge-41.jpg-SMALL.JPG/:/rs=w:1200,h:800"
+            alt="Gallery6" />
+      </div>
+
+      <!-- Lightbox Modal -->
+      <div id="lightbox" style="
+        display: none;
+        position: fixed;
+        z-index: 999;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+      ">
+        <img id="lightbox-img" style="max-width: 90%; max-height: 90%; border-radius: 10px;" />
+      </div>
+  </section>
+  <!-- Service Section -->
+  <section id="services" class="section">
+    <div class="container-tight p-12">
+      <h2 class="font-display text-3xl md:text-4xl text-center mb-12 reveal">Our <span class="text-gold">Services</span></h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card p-6 reveal">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold/15 grid place-items-center"><i data-lucide="clipboard-check" class="w-5 h-5 text-gold"></i></div>
+            <h3 class="font-semibold">Real Estate Done Right</h3>
+          </div>
+          <p class="text-sm text-black/70 mt-3">Nervous about your property adventure? Don’t be. Whether you're getting ready to buy or sell your residence, looking at investment properties, or just curious about the markets, our team ensures you get the best experience possible!</p>
+        </article>
+        <article class="card p-6 reveal">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold/15 grid place-items-center"><i data-lucide="building-2" class="w-5 h-5 text-gold"></i></div>
+            <h3 class="font-semibold">Commercial & Residential</h3>
+          </div>
+          <p class="text-sm text-black/70 mt-3">Large or small, condo or mansion, we can find it and get at the price that's right. Fixer-uppers? Luxury? We can help with all of it! We live, work, and play in this community. Happy to help you find where to put you hard-earned dollars.</p>
+        </article>
+        <article class="card p-6 reveal">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold/15 grid place-items-center"><i data-lucide="users" class="w-5 h-5 text-gold"></i></div>
+            <h3 class="font-semibold">My Areas of Expertise</h3>
+          </div>
+          <p class="text-sm text-black/70 mt-3">If you have questions about affordability, credit, and loan options, trust us to connect you with the right people to get the answers you need in a timely fashion. We make sure you feel confident and educated every step of the way.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Contact Section -->
+  <section id="contact" class="section bg-fog">
+    <div class="container-tight grid md:grid-cols-2 gap-8 items-start">
+      <div class="card p-6 md:p-8 reveal">
+        <h2 class="font-display text-2xl md:text-3xl">Call or Visit</h2>
+        <p class="text-sm text-black/60 mt-1">Message us on WhatsApp or send a note below.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#" class="btn-primary flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Message on WhatsApp</a>
+        </div>
+        <form class="grid grid-cols-1 gap-3 mt-6">
+          <div>
+            <label class="text-xs text-black/60">Name</label>
+            <input type="text" class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60" placeholder="Your name">
+          </div>
+          <div>
+            <label class="text-xs text-black/60">Email</label>
+            <input type="email" class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60" placeholder="marci@email.com">
+          </div>
+          <div>
+            <label class="text-xs text-black/60">Message</label>
+            <textarea rows="4" class="mt-1 w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold/60" placeholder="Tell us what you’re looking for…"></textarea>
+          </div>
+          <button type="button" class="btn-primary justify-center">Send Message</button>
+        </form>
+        <div class="mt-8 text-sm">
+          <h3 class="font-semibold">Marci Metzger - THE RIDGE REALTY GROUP</h3>
+          <p class="text-black/70">3190 HW-160, Suite F, Pahrump, Nevada 89048, United States</p>
+          <p class="text-black/60">Office Hours: Mon–Fri 8:00am - 7:00pm</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card overflow-hidden">
+          <div id="map" style="height: 420px; width: 100%;"></div>
+        </div>
+        <p class="text-xs text-white/50 mt-2">Interactive map showing Pahrump, Nevada area properties.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="bg-ink text-white pt-14 pb-10">
+    <div class="container-tight">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="font-display text-xl">MARCI METZGER <span class="text-gold">Homes</span></div>
+          <p class="text-sm text-white/70 mt-2">Serving Pahrump & Nye County with excellence in residential and commercial real estate.</p>
+          <div class="flex gap-3 mt-4">
+            <a href="#" class="p-2 rounded-full bg-white/10 hover:bg-white/20"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+            <a href="#" class="p-2 rounded-full bg-white/10 hover:bg-white/20"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="p-2 rounded-full bg-white/10 hover:bg-white/20"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="font-semibold mb-3">Quick Links</div>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><a href="#about" class="hover:text-gold">About</a></li>
+            <li><a href="#search" class="hover:text-gold">Search Listings</a></li>
+            <li><a href="#services" class="hover:text-gold">Services</a></li>
+            <li><a href="#contact" class="hover:text-gold">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold mb-3">Contact</div>
+          <ul class="space-y-1 text-sm text-white/80">
+            <li>Phone: 206-919-6886</li>
+            <li>Email: marci@example.com</li>
+            <li>Office: Pahrump, NV</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-white/60">
+        <div>Copyright © <span id="year"></span> Marci METZGER Homes - All Rights Reserved</div>
+      <div>
+        Powered by 
+        <a href="#" class="hover:text-gold">
+          <span style="display:inline-flex; align-items:center;">
+            GoDaddy Airo
+          </span>
+        </a>
+      </div>
+
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+  <script src="script.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
